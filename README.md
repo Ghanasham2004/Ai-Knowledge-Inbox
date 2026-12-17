@@ -2,8 +2,6 @@
 
 > A production-style, minimalist second-brain web application for saving notes and web articles, indexing them into a semantic vector space, and asking questions powered by an asynchronous RAG (Retrieval-Augmented Generation) pipeline with grounded inline citations.
 
-Built for the **Turium AI Full Stack Developer** assessment.
-
 - 🌐 **Live Web Application:** [https://ai-knowledge-inbox-mwp3.onrender.com/](https://ai-knowledge-inbox-mwp3.onrender.com/)
 - ⚡ **Interactive API Docs (Swagger):** [https://ai-knowledge-inbox-api-fgkg.onrender.com/docs](https://ai-knowledge-inbox-api-fgkg.onrender.com/docs)
 - 🩺 **Backend Health Endpoint:** [https://ai-knowledge-inbox-api-fgkg.onrender.com/api/health](https://ai-knowledge-inbox-api-fgkg.onrender.com/api/health)
@@ -24,7 +22,7 @@ Built for the **Turium AI Full Stack Developer** assessment.
   - Interactive clickable citation tags `[1]`, `[2]` in answers that scroll to and highlight the exact matching source snippet and similarity percentage.
 - **Google Gemini & Offline Mock Fallback:**
   - Uses Google Gemini (`gemini-3.5-flash-lite` + `gemini-embedding-001`) for high-quality, **100% free** inference.
-  - **Zero-Setup Reviewer Mode:** If no `GEMINI_API_KEY` is provided, the system automatically falls back to an offline deterministic vector matcher so reviewers can test the app without configuring keys.
+  - **Zero-Setup Offline Mode:** If no `GEMINI_API_KEY` is provided, the system automatically falls back to an offline deterministic vector matcher so anyone can test the app locally without configuring keys.
 - **Clean "Linear/Notion" Aesthetic & UX:**
   - Centralized 6-color design token system, light/dark mode toggle, and state management via **Zustand** (<1KB bundle size).
   - Client-side persistence for recent queries & answer history across reloads.
@@ -126,7 +124,7 @@ ai-knowledge-inbox/
 
 ### 2. Vector Store Choice
 - **Chosen Approach:** Embedded SQLite with BLOB serialized vectors and vectorized NumPy cosine similarity.
-- **Tradeoff:** Zero-setup friction for local evaluation and single-user productivity. Reviewers do not need to install or run external vector daemons (like Pinecone, Milvus, or Qdrant).
+- **Tradeoff:** Zero-setup friction for local evaluation and single-user productivity. Developers do not need to install or run external vector daemons (like Pinecone, Milvus, or Qdrant).
 - **Limitations:** In-memory or brute-force scanning scales linearly $O(N \cdot D)$. For $N > 50,000$ chunks, query latency increases.
 - **Production Evolution:** Migrate to **pgvector (PostgreSQL)** or **Qdrant** with Hierarchical Navigable Small World (**HNSW**) indexing, providing $O(\log N)$ logarithmic nearest-neighbor search.
 
@@ -204,7 +202,7 @@ Copy the backend environment template:
 cp backend/.env.example backend/.env
 ```
 
-> **Reviewer Zero-Setup Mode:**  
+> **Zero-Setup Offline Mode:**  
 > A `GEMINI_API_KEY` is **optional**! If left blank, the application automatically runs in an offline deterministic Mock Mode, generating local semantic embeddings and answers without any external cloud credentials.  
 > To enable live Google Gemini responses, get a free API key at [Google AI Studio](https://aistudio.google.com/app/apikey) and set:
 > ```env
