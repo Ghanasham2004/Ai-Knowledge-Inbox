@@ -34,7 +34,7 @@ SAMPLE_ITEMS = [
         "content": (
             "For small-to-medium knowledge bases (< 50,000 documents), embedded vector search using SQLite with serialized "
             "vector BLOBs and vectorized NumPy cosine similarity delivers sub-10ms queries with zero infrastructure overhead. "
-            "Reviewers and single-user apps do not need external daemon setups like Pinecone or Qdrant. "
+            "Developers and single-user apps do not need external daemon setups like Pinecone or Qdrant. "
             "However, at scale (> 100,000 vectors), linear brute-force scan becomes O(N*D), causing latency degradation. "
             "Production scaling requires dedicated Approximate Nearest Neighbor (ANN) indexes such as HNSW or IVFFlat."
         ),
